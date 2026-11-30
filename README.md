@@ -14,6 +14,7 @@ Praticar os quatro pilares da programação orientada a objetos, além de organi
 - Consulta das informações de médicos e pacientes
 - Menu interativo no terminal, com a biblioteca `rich`
 - Persistência em SQLite (tabelas `medicos`, `pacientes` e `consultas`, com chaves estrangeiras) e verificação de horário já ocupado
+- Teste automatizados com framework `pytest`
 
 ## Tecnologias
 
