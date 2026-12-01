@@ -15,6 +15,7 @@ Praticar os quatro pilares da programação orientada a objetos, além de organi
 - Menu interativo no terminal, com a biblioteca `rich`
 - Persistência em SQLite (tabelas `medicos`, `pacientes` e `consultas`, com chaves estrangeiras) e verificação de horário já ocupado
 - Teste automatizados com framework `pytest`
+- API REST com `Flask` (listar e cadastrar médicos e pacientes).
 
 ## Tecnologias
 
@@ -27,7 +28,7 @@ Praticar os quatro pilares da programação orientada a objetos, além de organi
 ```bash
 git clone https://github.com/MarcosApollo/sistema-clinica-medica.git
 cd sistema-clinica-medica
-pip install rich
+pip install -r requirements.txt
 python menu.py
 ```
 

@@ -1,0 +1,4 @@
+rich
+flask
+pytest
+requests
