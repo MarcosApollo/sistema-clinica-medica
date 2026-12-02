@@ -32,6 +32,19 @@ pip install -r requirements.txt
 python menu.py
 ```
 
+## API
+
+Para subir o servidor: `python app.py`
+
+| Método | Rota | O que faz |
+|--------|------|-----------|
+| GET | `/medicos` | Lista os médicos |
+| POST | `/medicos` | Cadastra um médico |
+| GET | `/pacientes` | Lista os pacientes |
+| POST | `/pacientes` | Cadastra um paciente |
+| GET | `/consultas` | Lista as consultas, com nome do médico e do paciente |
+| POST | `/consultas` | Agenda uma consulta (envia CPF do médico, CPF do paciente, data e hora) |
+
 ## Autor 
 
 Marcos Apollo, estudante de análise e desenvolvimento de sistemas

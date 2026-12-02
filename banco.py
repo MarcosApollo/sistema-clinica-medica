@@ -125,6 +125,15 @@ def listar_consultas():
     conn.close()
     return resultado
 
+def inserir_consulta(id_medico, id_paciente, data, hora):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        'INSERT INTO consultas (medico_id, paciente_id, data, hora) VALUES (?, ?, ?, ?)', (id_medico, id_paciente, data,  hora)
+    )
+    conn.commit()
+    conn.close()
+
 
 if __name__ == "__main__":
     create_tables()

@@ -1,6 +1,6 @@
 import sqlite3
 from flask import Flask, jsonify, request
-from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente, listar_consultas
+from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente, listar_consultas, inserir_consulta, buscar_id_por_cpf
 from sistema import Medico, Paciente
 
 app = Flask(__name__)
@@ -43,6 +43,21 @@ def pacientes():
         })
     return jsonify(lista)
 
+@app.route('/consultas')
+def consultas():
+    lista =[]
+    for c in listar_consultas():
+        lista.append({
+            'id': c[0],
+            'medico': c[1],
+            'paciente': c[2],
+            'data': c[3],
+            'hora': c[4]
+        })
+    return jsonify(lista)
+
+# ------------------------------ Separação de partes ------------------------------
+
 @app.route('/medicos', methods=['POST'])
 def criar_medico():
     dados = request.get_json()
@@ -78,18 +93,25 @@ def criar_pacientes():
 
     return jsonify({'mensagem': 'Paciente cadastrado!'}), 201
 
-@app.route('/consultas')
-def consultas():
-    lista =[]
-    for c in listar_consultas():
-        lista.append({
-            'id': c[0],
-            'medico': c[1],
-            'paciente': c[2],
-            'data': c[3],
-            'hora': c[4]
-        })
-    return jsonify(lista)
+@app.route('/consultas', methods=['POST'])
+def criar_consultas():
+    dados = request.get_json()
+
+    campos = ['cpf_medico', 'cpf_paciente', 'data', 'hora']
+    for campo in campos:
+        if campo not in dados:
+            return jsonify({'erro': f"Campo '{campo}' é obrigatório"}), 400
+
+    id_medico = buscar_id_por_cpf('medicos', dados['cpf_medico'])
+    id_paciente = buscar_id_por_cpf('pacientes', dados['cpf_paciente'])
+
+    if id_medico is None:
+        return jsonify({'erro': 'Médico não encontrado'}),404
+    if id_paciente is None:
+        return jsonify({'erro': 'Paciente não encontrado'}),404
+
+    inserir_consulta(id_medico, id_paciente, dados['data'], dados['hora'])
+    return jsonify({'mensagem': 'consulta agendada!'}), 201
 
 if __name__ == '__main__':
     app.run(debug=True)
