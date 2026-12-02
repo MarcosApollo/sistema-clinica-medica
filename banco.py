@@ -112,6 +112,19 @@ def salvar_consulta(consulta):
     print(f"[green]SUCESSO![/] Consulta agendada para {consulta.paciente.nome} "
           f"com {consulta.medico.nome} em {consulta.data} às {consulta.hora}.")
 
+def listar_consultas():
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT consultas.id, medicos.nome, pacientes.nome, consultas.data, consultas.hora
+        FROM consultas
+        JOIN medicos ON consultas.medico_id = medicos.id
+        JOIN pacientes ON consultas.paciente_id = pacientes.id
+    ''')
+    resultado = cursor.fetchall()
+    conn.close()
+    return resultado
+
 
 if __name__ == "__main__":
     create_tables()

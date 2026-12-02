@@ -1,6 +1,6 @@
 import sqlite3
 from flask import Flask, jsonify, request
-from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente
+from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente, listar_consultas
 from sistema import Medico, Paciente
 
 app = Flask(__name__)
@@ -77,6 +77,19 @@ def criar_pacientes():
         return jsonify({'erro': 'já existe um paciente com esse CPF'}), 409
 
     return jsonify({'mensagem': 'Paciente cadastrado!'}), 201
+
+@app.route('/consultas')
+def consultas():
+    lista =[]
+    for c in listar_consultas():
+        lista.append({
+            'id': c[0],
+            'medico': c[1],
+            'paciente': c[2],
+            'data': c[3],
+            'hora': c[4]
+        })
+    return jsonify(lista)
 
 if __name__ == '__main__':
     app.run(debug=True)
