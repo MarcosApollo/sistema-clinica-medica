@@ -1,6 +1,6 @@
 import sqlite3
 from flask import Flask, jsonify, request
-from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente, listar_consultas, inserir_consulta, buscar_id_por_cpf
+from banco import create_tables, listar_medicos, listar_pacientes, salvar_medico, salvar_paciente, listar_consultas, inserir_consulta, buscar_id_por_cpf, medico_ocupado, paciente_ocupado
 from sistema import Medico, Paciente
 
 app = Flask(__name__)
@@ -109,6 +109,10 @@ def criar_consultas():
         return jsonify({'erro': 'Médico não encontrado'}),404
     if id_paciente is None:
         return jsonify({'erro': 'Paciente não encontrado'}),404
+    if medico_ocupado(id_medico, dados['data'], dados['hora']):
+        return jsonify({'erro': 'O médico ja tem consulta nesse horário'}), 409
+    if paciente_ocupado(id_paciente, dados['data'], dados['hora']):
+        return jsonify({'erro': 'O paciente ja tem consulta nesse horário'}),
 
     inserir_consulta(id_medico, id_paciente, dados['data'], dados['hora'])
     return jsonify({'mensagem': 'consulta agendada!'}), 201

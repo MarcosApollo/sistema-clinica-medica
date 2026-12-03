@@ -134,6 +134,27 @@ def inserir_consulta(id_medico, id_paciente, data, hora):
     conn.commit()
     conn.close()
 
+def medico_ocupado(id_medico, data, hora):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT id FROM consultas WHERE medico_id = ? AND data = ? AND hora = ?',
+        (id_medico, data, hora)
+    )
+    resultado = cursor.fetchone()
+    conn.close()
+    return resultado is not None
+
+def paciente_ocupado(id_paciente, data, hora):
+    conn = connect_db()
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT id FROM consultas WHERE paciente_id = ? AND data = ? AND hora = ?',
+        (id_paciente, data, hora)
+    )
+    resultado = cursor.fetchone()
+    conn.close()
+    return resultado is not None
 
 if __name__ == "__main__":
     create_tables()
